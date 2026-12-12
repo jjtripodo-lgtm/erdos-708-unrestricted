@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: "Erdős Problem 708: the unrestricted factor-two bound"
+  description: >-
+    For every n-element set A of distinct integers at least two and every
+    block I of max(A) consecutive positive integers, there is a subset
+    B of I with at most 2n elements and product divisible by the product
+    of A. The direct existence theorem and g(n) <= 2n for the least
+    universal covering size are the two compared declarations. The proof
+    also treats all signed shifts and uses an exact finite arithmetic
+    certificate to initiate an induction over all primes.
+  authors:
+    - "John Tripodo"
+  responsible_maintainers:
+    - "John Tripodo"
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11A05", "11B75", "11N35"]
+sources:
+  - title: "Two sites per input: a uniform bound for the Erdős–Surányi divisibility problem"
+    type: original-proof
+    relationship: other
+    authors: ["John Tripodo"]
+    note: "The proof and formalization are presented together in this project. No priority or peer-review claim is made."
+  - title: "Megjegyzések egy versenyfeladathoz"
+    type: paper
+    relationship: background
+    authors: ["Paul Erdős", "János Surányi"]
+    url: "https://www.renyi.hu/~p_erdos/1959-07.pdf"
+    note: "Original interval-product question and lower bounds."
+  - title: "Some of my forgotten problems in number theory"
+    type: paper
+    relationship: background
+    authors: ["Paul Erdős"]
+    url: "https://doi.org/10.46298/hrj.1992.125"
+    note: "Asks explicitly whether g(n) <= 2n."
+  - title: "Formal Conjectures: proposed formal statement for Erdős Problem 708"
+    type: web page
+    relationship: background
+    url: "https://github.com/google-deepmind/formal-conjectures/pull/8104"
+    note: "The four Challenge definition bodies are pinned to revision 6933d7724cac36e49cf9d49e8863f6652ed52c00. This project is not an upstream merge or an assertion of Google DeepMind endorsement."
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI ChatGPT/Codex-assisted mathematical exploration, formalization, manuscript preparation, and independent agent audits."
+  notes: >-
+    John Tripodo directed the research and is the responsible maintainer.
+    No personal human proof verification or journal peer review is claimed.
+review:
+  status: unchecked
+  notes: >-
+    All 318 Lean modules built on Lean 4.35.0-rc2 with pinned Mathlib
+    065356127b1dc0016f66b7283ce0ce2c4055aa55. The compared endpoints use
+    only the three permitted standard axioms. This is not a claim of
+    Palomar registration or human peer review.

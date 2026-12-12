@@ -1,0 +1,6 @@
+'Erdos708.Unrestricted.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Unrestricted.two_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Unrestricted.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Unrestricted.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Unrestricted.parts_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.Unrestricted.parts_ii' depends on axioms: [propext, Classical.choice, Quot.sound]

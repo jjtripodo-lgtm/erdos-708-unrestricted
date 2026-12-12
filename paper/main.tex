@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\title{Two sites per input: a uniform bound for the Erd\H{o}s--Sur\'anyi divisibility problem}
+\author{John Tripodo}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A\) be a set of \(n\) distinct integers between \(2\) and \(W\).
+In every interval of \(W\) consecutive integers one can select at most
+\(2n\) distinct sites whose product is divisible by the product of \(A\).
+This gives the unrestricted upper bound \(g(n)\le 2n\) in Erd\H{o}s
+Problem~708. The proof gives a simultaneous bound at every prime-power
+layer. Its combinatorial part pays for the two largest prime bases
+of each input and distributes the smaller bases using two colors and
+Hall matchings. The only all-prime input is a comparison between
+rough integers in a shifted interval and positive rough integers with
+two distinct prime factors. We prove that comparison by a signed sieve
+induction with exact finite certificates. A Lean formalization proves
+the direct existence statement and the least-size bound without
+additional hypotheses.
+\end{abstract}
+
+\input{introduction}
+\input{combinatorics}
+\input{analytic}
+\input{context}
+
+\section*{Proof artifacts and disclosure}
+The \href{https://github.com/jjtripodo-lgtm/erdos-708-unrestricted}{companion repository}
+specifies the Lean and Mathlib versions and gives replay instructions
+for the exact theorem. In the checked
+formalization, the direct cover, the bound for \(g\), and the signed
+product statement depend only on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+AI systems assisted with mathematical exploration, formalization,
+verification, and drafting. No human proof verification is claimed.
+No AI system is listed as an author.
+
+\appendix
+\input{normalization}
+\input{certificates}
+\bibliographystyle{alpha}
+\bibliography{literature}
+\end{document}

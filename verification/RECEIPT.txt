@@ -1,0 +1,4 @@
+PASS floor inequalities, gamma, kappa
+PASS prime powers, anchor and ramp
+PASS signed sieve short and long cells
+PASS directed startup, compensation, tail controls and terminal pay

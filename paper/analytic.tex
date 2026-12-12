@@ -1,0 +1,553 @@
+\section{Uniform comparison for the inclusive sieve}\label{sec:inc-sieve}
+
+For every integer cutoff \(u\ge1\), let \(C_u(s,T)\) count the integers in the real half-open interval
+\([s,s+T)\) divisible by no prime at most \(u\). For \(J=[s,s+N)\cap\mathbb Z\) with integral \(s,N\), \(C_p(s,N)=R_p(J)\) in Lemma~\ref{lem:rough}. Write \(Q_p(N)\) for
+the number of integers in \([1,N]\) that pass the same sieve and have
+at least two \emph{distinct} prime factors. Our aim is
+\begin{equation}\label{eq:inc-target}
+ Q_p(N)\le C_p(s,N)\qquad
+ (p\ \text{prime},\ N\in\mathbb N,\ s\in\mathbb Z).
+\end{equation}
+Only \(N>p^2\) needs proof. At \(p=2\) the left side is at most
+\(\lceil N/2\rceil-1\), by omitting \(1\), and the right side is at
+least \(\lfloor N/2\rfloor\).
+
+The difficulty is uniformity as \(\log N/\log p\) tends down to \(2\).
+In that range one cannot afford a fixed loss in a lower sieve bound.
+We shall bound the two signs of the error together, and transport a
+signed correction from one prime to the next. The correction is chosen
+so that a first-order error in the location of the prime cancels
+\emph{before} we take absolute values.
+
+\subsection{The exact recurrence and the inputs}
+
+Put \(V_n=V(n)=\prod_{q\le n}(1-1/q)\), with \(q\) prime, and set
+\[
+ D_n(s,T)=V_n-C_n(s,T)/T,\qquad T>0.
+\]
+Thus \(D_n\) is a shortfall, and \(-D_n\) is an excess. At a prime \(p\),
+the multiples of \(p\) still present just before sieving by \(p\)
+correspond exactly, by division by \(p\), to the previous survivors in
+\([s/p,(s+T)/p)\). Consequently
+\begin{equation}\label{eq:inc-step}
+ D_p(s,T)=D_{p-1}(s,T)-p^{-1} D_{p-1}(s/p,T/p).
+\end{equation}
+At a composite index nothing changes. In particular, a bound for one
+sign needs the \emph{other} sign at the shorter length. No rounding of
+either endpoint, or restriction on the sign of \(s\), is permitted
+in this recurrence.
+
+Here are the precise input estimates used below. We specify the
+argument convention to distinguish a size from its logarithm.
+Take \(Y=250000\), \(\kappa=e^{-\gamma}\), and write
+\[
+ E(X)=\sum_{n\le X}\frac{\Lambda(n)}n-\log X+\gamma,\quad
+ F(X)=\int_1^X E(v)\frac{dv}{v},\quad
+ B(Y)=\sum_{n\le Y}\frac{\log n}{n}-\frac{(\log Y)^2}{2}.
+\]
+In particular \(E(p)\) includes the jump at \(p\). The arithmetic
+estimates of Appendices~\ref{app:normalization} and~\ref{app:certificates} and the normalization of the product are used in the form
+\begin{align}
+ &\pi(n)\log n\le1.3n\quad(n\ge5),\qquad
+   \pi(n)\log n\ge .9 n\quad(n\ge27),\qquad
+   |E(n)|\le .11\quad(n\ge41),\label{eq:inc-prime}\\
+ &-.292\le B(Y)-F(X)\le-.231\quad(X\ge Y),\qquad
+   V_n\log n\longrightarrow\kappa.\label{eq:inc-prim}
+\end{align}
+Here \(n\) is integral and \(X\) real. Boundedness of \(E(X)\) for
+large real \(X\) follows already from the integer bound. Note that
+\(B(Y)\) is a finite sum with a specified subtraction, not an
+unspecified limiting constant. The finite anchor gives
+\begin{equation}\label{eq:inc-anchor}
+ |E(Y)|\le .001,\qquad -.262\le B(Y)-F(Y)\le-.259 .
+\end{equation}
+The input \eqref{eq:inc-prim} requires no rate in the product limit.
+The finite certificate interfaces for these assertions and for the
+profile comparisons are identified at the end of the section.
+
+\subsection{The clock and the signed correction}
+
+Use \(\ell_n=\kappa/V_n\). In a prime step let
+\[
+ x=\log p,\qquad \ell_0=\ell_{p-1},\quad \ell_1=\ell_p,\qquad
+ \ell_0=(1-1/p)\ell_1 .
+\]
+Inside the step interpolate in \(\ell\in[\ell_0,\ell_1]\); put
+\(D=\ell-x\). For \(600<p\le Y\) the finite certificate gives
+\begin{equation}\label{eq:inc-ramp}
+ x\le\ell_0\le\ell_1\le x+.06,\qquad
+  .041\le\sum_{\substack{600<q\le Y\\ q\ {\rm prime}}}\frac{.064}q\le .043 .
+\end{equation}
+Also \(3/20\le1/\ell_{600}\le5/32\). Hence \(x\ge6.39\) and
+\(\ell\ge6.4\) at all the steps in question.
+
+We first derive the clock estimates above \(Y\). For \(n\ge Y\) write
+\(u=\log n\) and
+\[
+ A(n)=\sum_{2\le k\le n}\frac{\Lambda(k)}{k\log k}.
+\]
+The total weight \(\sum \Lambda(k)/k\) on proper prime powers
+\(k>Y\) is at most \(.016\). Indeed, the terms of a fixed prime
+base \(q\) are bounded in sum by
+\(\log(q)\,q/((q-1)\max(Y,q^2))\), by geometric summation.
+For \(2,3,5,7,9\) use \(q/(q-1)\le2\), including \(9\) harmlessly;
+for odd integers from \(11\) through \(499\) use \(1.1\).
+For odd \(q\ge501\) put \(U(v)=(\log v+2)/(2v)\). The inequality
+\(\log(q/(q-2))\le2/(q-2)\) gives
+\[
+ U(q-2)-U(q)\ge\frac{\log q}{q(q-2)}
+             \ge\frac{\log q}{q(q-1)} .
+\]
+Thus the sum is at most
+\((5\cdot2+245\cdot1.1)6.5/Y+8.5/998<.016\).
+Expanding the logarithm of each finite Euler factor now gives
+\[
+ 0\le-\log V_n-A(n)\le .016/u.
+\]
+Only powers \(q^a>n\) with \(q\le n,\ a\ge2\) are missing, and their
+logarithmic weights are \((\log q)/[q^a\log(q^a)]\).
+
+It follows that \(A(n)-\log\log n\to\gamma\). Partial summation,
+or integration of \(dA(e^v)=(dv+dE(e^v))/v\), gives
+\[
+ A(n)-\log u-\gamma=\frac{E(n)}u-
+              \int_u^\infty E(e^v)\frac{dv}{v^2}.
+\]
+The endpoint convention is right-continuous; the tail begins
+\emph{after} the jump. Integrating by parts with
+\(F(e^v)-F(n)\), whose absolute value is at most \(.061\), bounds the
+last integral in absolute value by \(.061/u^2\).
+For \(p>Y\), use \(A(p-1)=A(p)-1/p\) at the old endpoint. With
+\(e=E(p)\), this proves
+\[
+ x\log(\ell_0/x)\ge e-x/p-.061/x,\qquad
+ x\log(\ell_1/x)\le e+.016+.061/x .
+\]
+In particular
+\begin{equation}\label{eq:inc-drift}
+ \ell_0-x\ge e-x/p-.061/x,\qquad \ell_1-x\le e+.025 .
+\end{equation}
+For the first inequality use \(\log r\le r-1\); for the second use
+\(\log r\ge 1-1/r\) and \(x\ge12.2\), so
+\(\ell_1-x\le (e+.021)/(1-(e+.021)/x)\le e+.025\).
+Here and below \(x^2/p\le .02\) and \(x/p\le .0005\) for \(p>Y\);
+both follow by monotonicity from \(12.2\le\log Y\le13\).
+Thus \(|D|\le .16\), and \(\ell>12\) on this second range.
+
+Define \(K_{600}=0\), keeping \(K\) unchanged at composite steps and
+setting, at primes,
+\begin{equation}\label{eq:inc-K}
+ K_p-K_{p-1}=
+ \begin{cases}
+ .064/p,&600<p\le Y,\\
+ (x/p)(E(p)-x/(2p)),&p>Y .
+ \end{cases}
+\end{equation}
+To see why this quantity stays small, put \(J=F+E^2/2\).
+Between jumps \(J\) is constant, and its jump at \(n\), writing
+\(a_n=\Lambda(n)/n\), is \(a_n(E(n)-a_n/2)\). Thus beyond \(Y\)
+the change in \(K\) is \(J(n)-J(Y)\) less the jumps at proper
+prime powers. Those omitted jumps have total absolute value at most
+\(.016(.11+.016/2)<.002\). By \eqref{eq:inc-prim} and
+\eqref{eq:inc-anchor}, \(|F(n)-F(Y)|\le.033\). Together with
+\eqref{eq:inc-ramp} this gives
+\[
+ .041-.033-.001^2/2-.002\le K_n
+ \le .043+.033+.11^2/2+.002\qquad(n\ge Y).
+\]
+
+Interpolate \(K\) linearly in \(\ell\) within each prime step, and
+write \(q_*=dK/d\ell\), \(K_0=K_{p-1}\). We have
+\begin{equation}\label{eq:inc-K-bounds}
+ 0\le K\le .09,\qquad K-K_0\le .00011,\qquad
+ \ell(q_*-D)\le .08 .
+\end{equation}
+The first two assertions follow from the bounds above and the jump
+sizes. For the third, on the finite range \(q_*=.064/\ell_1\)
+and \(D\ge0\). Otherwise \(q_*=x(e-x/(2p))/\ell_1\).
+Writing \(D_0=\ell_0-x\), we have
+\[
+ \ell_0(q_*-D_0)
+ =x(e-x/(2p)-D_0)-D_0^2-(x/p)(e-x/(2p))
+ \le .061+.01+.0005(.11+.00025).
+\]
+This is less than \(.08\ell_0/\ell_1\); since \(D\ge D_0\), the
+claim follows. It is the signed inequality in \eqref{eq:inc-K-bounds},
+rather than a small absolute bound on \(D\), that will pay for the
+first-order displacement of the shorter interval.
+
+\subsection{Profiles and a local compensation inequality}
+
+Use the two profiles of Appendix~\ref{app:normalization}. To fix signs,
+\(g_-\) belongs to the shortfall \(D_n\) and \(g_+\) to the excess
+\(-D_n\). The delayed equations and initial values are
+\[
+ g_-(t)=\kappa\ (t\le2),\qquad
+ g_+(t)=2/t-\kappa\ (.95\le t\le3),\qquad
+ (t g_i(t))'=-g_j(t-1),\quad j\ne i,
+\]
+on the active domains \(t\ge2\) for \(i=-\) and \(t\ge .95\) for
+\(i=+\). At an initial point take the right derivative.
+We use positivity and monotonicity, and
+\(tG(t)\le G(t-1)\) for \(t\ge2\), where \(G=g_-+g_+\).
+Define \(m_i=-g_i'\) and \(M_i=-m_i'\) by right derivatives,
+setting \(m_-=M_-=0\) below \(2\). On the active domains,
+\begin{equation}\label{eq:inc-slope}
+ m_i(t)=\frac{g_i(t)+g_j(t-1)}t,\qquad
+ M_i(t)=\frac{2m_i(t)+m_j(t-1)}t .
+\end{equation}
+Both are nonnegative. In particular \(m_-\) jumps from \(0\)
+to \(1\) at \(2\); the remaining changes of formula are handled
+by one-sided values. Define
+\[
+ h(t)=.085\left(\frac{3.2}{\max(3.2,t)}\right)^8,\qquad
+ d=.025,\qquad r=t-1 .
+\]
+We give the exact numerical inequality needed for the step. For each
+active \(i,t\), choose \(M^*\ge0\) majorizing \(M_j\) on
+\([r-d,r+d]\). Choose \(L=0\), or, only if \(t\le9\) and \(r-d\ge2\),
+a nonnegative lower bound \(L\) for \(m_i(u-1)\) on the same interval
+of \(u\). The choices can be made so that
+\begin{align}
+ 6m_i(t)-3h(t)-t h'(t)
+ &>.08m_j(r)+.0128 M^*+1.004h(r-d)+.00011L \notag\\
+ &\quad+.09\max\{(t+.16)M_j(r)-3m_j(r)-L,0\}.
+ \label{eq:inc-comp}
+\end{align}
+The derivative of \(h\) at \(3.2\) is taken from the right.
+
+Here is how this assertion reduces to finite inequalities. With mesh
+\(1/400\), enclose both profiles through \(9\) by the delayed equation.
+On an active cell \([a,b]\) beyond \(2\),
+\[
+ b g_i(b)=a g_i(a)-\int_{a-1}^{b-1}g_j(v)\,dv.
+\]
+The trapezoid overestimates the cell average by between \(0\) and
+\((b-a)^2/3\). Indeed the delayed cell lies in \([1,\infty)\)
+and does not straddle \(2\); there \(0\le g_j''\le4\) on each
+smooth piece by the initial formulas and \eqref{eq:inc-slope}
+(\(m_-\le1,\ m_+\le2\) on that range).
+Use outward rounding and the cap or the reciprocal formula on
+the initial cells. On each active cell below \(9\), bound \(m_i\)
+from below at its right edge. The contribution of \(h\) is
+\(-3h\) below \(3.2\) and \(5h\) above. In the child cell use the
+decreasing slopes on their active pieces, the interval \([0,1]\)
+across the jump of \(m_-\), and \eqref{eq:inc-slope} with the smallest
+active denominator for the curvature. Expand that cell by ten mesh
+units on each side for \(M^*\) and the optional credit \(L\).
+These are the finite checks of \eqref{eq:inc-comp}; a cell is used
+up to but not including its right endpoint.
+
+For clarity, the infinite tail needs no extrapolation of a numerical
+table. The table gives \(y^8G(y)\le1000\) on \([5.9,6.9]\) and
+\(y^8G(y)\le100\) on \([6.9,8]\). The second bound propagates past
+\(8\) by \(G(y)\le G(y-1)/y\) and \(y^7\le(y-1)^8\).
+For \(t\ge9\) and \(u\ge t-1-d\), the eighth powers of
+\(t/u,t/(u-1),t/(u-2)\) are at most \(3,8,28\), respectively.
+Thus
+\[
+ t^8m_j(u)\le160,\quad t^8m_i(u-1)\le4800,\quad
+ t^8(t+.16)M_j(u)\le6000
+\]
+by \eqref{eq:inc-slope}; in the last step use
+\(5120(t+.16)\le6000u\). Take
+\(M^*=6000/[t^8(t+.16)]\), \(L=0\).
+Since \(h(r-d)\le3h(t)\) and \(t^8h(t)>900\),
+\eqref{eq:inc-comp} follows even after dropping \(6m_i(t)\):
+\((5-3\cdot1.004)900>.08\cdot160+(.0128+.09)6000\).
+
+\subsection{Propagation between consecutive primes}
+
+Write \(w=\log T\), \(z=1/\ell\) and
+\[
+ t=z(w+.5+6z),\qquad
+ B_i(w,z)=z g_i(t)+z^3\{h(t)-K m_j(t-1)\}.
+\]
+The moment \(K\) in this notation is evaluated at \(1/z\).
+We claim, at \(n=600\) and all subsequent integer cutoffs, that
+\begin{equation}\label{eq:inc-directed}
+ D_n(s,T)\le B_-(w,1/\ell_n)\quad(t\ge2),\qquad
+ -D_n(s,T)\le B_+(w,1/\ell_n)\quad(t\ge.95)
+\end{equation}
+for every real \(s\) and \(T>0\).
+For an inactive minus sign use the elementary bound
+\(D_n(s,T)\le V_n\); no estimate is needed for an inactive plus sign.
+The initial inequalities are verified below.
+
+Set \(a=1/\ell_1,\ b=1/\ell_0\), so \(a=b-b/p\).
+An active parent at \(z=a\) remains active on \([a,b]\), since
+\(z\,dt/dz=t+6z^2\) and \(t(a)>0\).
+The fixed time of the shorter child at the old cutoff is
+\(u=b(w-x+.5+6b)\). We have
+\begin{equation}\label{eq:inc-child}
+ u-r-Dz=(t-xz)(b/z-1)+6b(b-z).
+\end{equation}
+In particular \(u\ge r-d\) and, if \(t\le9\), \(u\le r+d\).
+Indeed \(0\le b/z-1\le1/(p-1)\), \(6b^2<.16\), and
+\(xz=1-Dz\). In the finite range \(0\le Dz\le .06/6.4\);
+above \(Y\), \(|Dz|\le .16/12\). For the lower bound the possible
+additional loss is at most \(2/(p-1)\); for the upper bound use
+\((9+.16)/(p-1)\). These bounds also give \(b^2/z^2\le1.004\).
+A plus child, for which \(t\ge2\), has \(u\ge.975\).
+
+Let \(C\) be the bound for the child divided by \(b\):
+it equals \(B_j(w-x,b)/b\) if active and \(\kappa\) otherwise.
+If \(t\ge xz\), \eqref{eq:inc-child} gives \(u\ge r+Dz\).
+If \(t<xz\), the parent must be plus, \(t<1.025\), and both
+\(u\) and \(r+Dz\) lie below \(2\), where \(g_-\) is constant.
+Thus \(g_j(u)\le g_j(r+Dz)\). Taylor's upper bound on the latter is
+\[
+ g_j(r)-m_j(r)Dz+\tfrac12 M^*D^2z^2 .
+\]
+It applies in either direction: subtracting \(M^*v^2/2\) from
+\(g_j(v)\) makes it concave on the indicated child interval,
+including the downward jump of \(g_-'\) at \(2\); a right tangent
+there is a supporting line. Since \(|Dz|\le d\) and \(K_0\ge0\),
+\eqref{eq:inc-K-bounds} gives
+\begin{equation}\label{eq:inc-childcost}
+ C\le g_j(r)-m_j(r)Dz+
+ z^2\{\,.0128 M^*+1.004h(r-d)-(K-.00011)L\,\}.
+\end{equation}
+Indeed \(b^2K_0m_i(u-1)\ge z^2(K-.00011)L\) whenever the child
+is active. If it is inactive then \(L=0\), \(g_j(u)=\kappa\);
+the bound still holds. The upper restriction on \(u\) is required
+only for a nonzero credit \(L\), not for the Taylor estimate.
+
+To compare with \eqref{eq:inc-childcost}, differentiate at fixed \(w\).
+Writing \(v=t+6z^2\) and using \(dK/dz=-q_*/z^2\) gives
+\begin{align*}
+ -\frac{d}{dz}B_i(w,z)
+ &=g_j(r)-zq_*m_j(r)\\
+ &\quad+z^2\{6m_i(t)-3h(t)-v h'(t)
+             +K[3m_j(r)-vM_j(r)]\}.
+\end{align*}
+The term \(-zq_*m_j(r)\) cancels the displacement
+\(-zDm_j(r)\) up to at most \(.08z^2m_j(r)\) by
+\eqref{eq:inc-K-bounds}. Since \(t\le v\le t+.16\), \(h'\le0\),
+and \(0\le K\le.09\), the remaining loss involving \(K\) is bounded
+in units of \(z^2\) by
+\[
+ .09\max\{(t+.16)M_j(r)-3m_j(r)-L,0\}+.00011L .
+\]
+Consequently \eqref{eq:inc-comp} proves \(-dB_i/dz>C\)
+on the smooth pieces.
+
+There is a directional issue at \(t=3\) for the plus parent.
+As \(z\) increases, \(m_-(t-1)\) jumps from \(0\) to \(1\), so
+\(B_+\) jumps \emph{down}, taking its post-jump value at the knot.
+All other transitions in the active domain are continuous.
+Thus \(B_i(w,z)+zC\) is nonincreasing even if a step starts or ends
+at a knot: apply the derivative estimate piecewise and include the
+one-sided limits. Equivalently, the formal proof uses a right
+derivative and a left increment bound. We obtain
+\[
+ B_i(w,a)\ge B_i(w,b)+(b-a)C
+            = B_i(w,b)+bC/p .
+\]
+This is exactly the majorization required by \eqref{eq:inc-step}.
+It proves the induction, subject only to its initial value.
+
+\subsection{Initialization at 600}
+
+We spell out what the initial certificate has to prove, since checking
+only the grid points as isolated lengths would not suffice. Use the
+columns \(F_j,U_j\) of Appendix~\ref{app:certificates}, divided by
+their common scale \(10^{16}\) in this paragraph. They bound the
+shortfall and excess for \emph{all} \(w\ge j/4\), \(0\le j\le192\).
+At \(2\), spacing by two gives either error at most \(e^{-w}\).
+For a new prime \(p\), use \(s_p=\lceil4\log p\rceil\), or its
+outward-rounded upper version. For \(j\ge s_p\), add the opposite
+old column at \(j-s_p\) divided by \(p\) and cap the shortfall by
+the new upper density. For \(j<s_p\) use just this cap on the
+shortfall and add the old upper density divided by \(p\) to the
+excess. This follows from \eqref{eq:inc-step} even for children of
+length below one. Beyond \(w=48\), store also bounds on the errors
+multiplied by \((w/48)^8\). For an opposite-column contribution take
+the larger of its old tail bound and the bound at \(192-s_p\),
+multiplied by \(p^{-1}(48/(48-\log p))^8\). Indeed this covers both
+\(w-\log p\ge48\) and \(w-\log p<48\). The recurrence is initialized
+by the decrease of \(e^{-w}(w/48)^8\) on this tail.
+
+Let \(z_0=1/\ell_{600}\). The last row is checked against the
+\emph{more stringent} initial time
+\[
+ t_0=z_0(w+.2+8z_0).
+\]
+Specifically in each cell \(j/4\le w<(j+1)/4\) intersecting an
+active domain for \(t_0\), the corresponding column is bounded by
+the lower enclosure of \(z_0g_i(t_0)+z_0^3h(t_0)\) at the upper
+time endpoint. The profiles and \(h\) are nonincreasing.
+For \(w\ge48\) the weighted bound is paid by \(z_0^3 h(t_0)\)
+alone: \(w/(w+.2+8z_0)\) is increasing, so the weighted right
+side is smallest at \(48\). These are finite rational comparisons
+using the profile enclosure and bounds for \(z_0\).
+Since \(z_0\ge3/20\), we have
+\(.5+6z_0\le .2+8z_0\); an active corrected time is therefore
+also active at the tested time. As \(K_{600}=0\), this proves the
+initial case of \eqref{eq:inc-directed}.
+
+\subsection{What has to be paid at the terminal prime}
+
+Set \(w=\log N,\ x=\log p,\ v=w/x\). We compare counts after
+multiplying by \(w/N\). For \(p^2<N\le p^3\) each integer counted
+by \(Q_p(N)\) is the product of two distinct primes greater than \(p\):
+a third factor, even a repeated one, would exceed the size limit.
+The smaller prime \(q\) satisfies \(p<q\le\sqrt N\).
+The upper bound of \eqref{eq:inc-prime} gives, for \(p\ge5\),
+\[
+ \frac{w}{N}Q_p(N)
+ \le\frac{w}{N}\sum_{p<q\le\sqrt N}\pi(\lfloor N/q\rfloor)
+ \le2.6\sum_{p<q\le\sqrt N}\frac1q .
+\]
+Here and in what follows \(q\) in a prime sum is prime. To pass
+from an integer to \(N/q\), use that \(y/\log y\) is increasing
+for \(y\ge5\) and \(\log(N/q)\ge w/2\).
+
+For \(p\ge41\) there is a useful refinement. Let
+\(H(n)=\sum_{q\le n}1/q\), \(x_n=\log n\).
+For \(n\ge41\),
+\[
+ H(n+1)-H(n)\le
+ \frac{x_{n+1}-x_n+E(n+1)-E(n)}{x_{n+1}} .
+\]
+This is equality at a prime and the right side is nonnegative
+otherwise. Use \(1-x_n/x_{n+1}\le\log(x_{n+1}/x_n)\) and
+\(E(n)-.11\le0\) to majorize the right side by the increment of
+\(\log x_n+(E(n)-.11)/x_n\).
+Telescoping to \(\lfloor\sqrt N\rfloor\) and dropping its nonpositive
+endpoint term yields, for \(e=E(p)\),
+\begin{equation}\label{eq:inc-cost}
+ \frac{w}{N}Q_p(N)\le
+ 2.6\left(\log(v/2)+\frac{.11-e}{x}\right)
+ \le 2.6\left(P(v-2)+\frac{.11-e}{x}\right),\qquad
+ P(y)=y/2-y^2/12 .
+\end{equation}
+For the last inequality use
+\(\log(1+r)\le r-r^2/2+r^3/3\) at \(r=(v-2)/2\in[0,1/2]\).
+Keeping the signed lower endpoint \(e\) will be important.
+
+For \(N\ge p^3,\ p\ge3\), the positive survivors not counted by
+\(Q_p(N)\) include every prime in \((p,N]\). Thus
+\begin{equation}\label{eq:inc-prime-credit}
+ \frac{w}{N}\big(C_p(1,N)-Q_p(N)\big)
+ \ge .9-\frac{(p-1)w}{N}\ge .63.
+\end{equation}
+Indeed \((\log N)/N\) decreases in the range in question, and
+\(3(p-1)\log p/p^3\) decreases from \(p=3\) onwards, where it is
+less than \(.27\). It now suffices to compare two survivor counts,
+one at \(1\) and one at an arbitrary start.
+
+\paragraph{Small cutoffs.}
+For \(3\le p\le600\) the last comparison uses the two finite columns
+directly. The long checks are
+\((j+1)(F_j+U_j)/4<.60\) on all cells meeting \(w\ge3x\) up
+to \(48\), and \(48(F_8^*+U_8^*)<.60\) for the two weighted tail
+bounds. They control \(w\) times the discrepancy by \(.60\),
+which is sufficient by \eqref{eq:inc-prime-credit}.
+For \(2x<w<3x\), the \(p=3\) source is empty since \(5\cdot7>27\).
+For every other small prime the tested lower supply on cell \(j\) is
+\[
+ \tfrac j4(\underline V_p-F_j),
+\]
+with \(\underline V_p\) a lower density enclosure. It exceeds the
+following outward-rounded upper cost at the right edge of the cell:
+for \(p<41\) use \(2.6\sum_{p<q,\ 8\log q\le j+1}1/q\)
+with the sum restricted to \(q\le600\), sufficient since
+\(q\le\sqrt N<p^{3/2}<600\); for \(p\ge41\) use
+\(2.6(r-r^2/2+r^3/3+.22/x)\) with
+\(r=(j+1)/(8x)-1\). The latter follows from the first bound in
+\eqref{eq:inc-cost} and the monotonicity of this cubic. The tests
+include all intersecting cells and use the \texttt{SlimAlt} cost.
+This discharges \eqref{eq:inc-target} for \(p\le600\), with equality
+\(N=p^3\) assigned to the long comparison.
+
+\subsection{Terminal estimates above 600}
+
+At the endpoint put \(a=1/\ell_p\), \(D=\ell_p-x\),
+\(t=a(w+.5+6a)\), and again \(e=E(p)\). From the clock estimates,
+\[
+ .975\le ax\le1.025,\qquad
+ .89(w+.5+6a)\le w\quad(w\ge2x),\qquad
+ b_*=\frac{.31-2e}{x}\in[0,.1] .
+\]
+These use \(a\le5/32,\ |D|\le.16,\ x\ge6.39\).
+For \(2\le v\le3\) we claim \(t\ge v+b_*\).
+Indeed,
+\[
+ vD\le 2e+.185+5a.
+\]
+Above \(Y\), use \(D\le e+.025\), \((v-2)e\le.11\).
+Up to \(Y\), use \(vD\le.18\), \(e\ge-.11\), \(x\le20\),
+and \(ax\ge.975\). Also \(b_*D\le .16b_*\le a\).
+Consequently \(vD+b_*x+b_*D\le .495+6a\), proving the claim
+after multiplication by \(a\). This argument uses the same
+post-jump \(e\) on both ranges. For \(v\ge3\), monotonicity in
+\(w\) gives \(t\ge3\).
+
+We record the precise terminal profile bounds:
+\begin{align}
+ t(\kappa-g_-(t))&\ge 2.94P(y)+1.4b'
+ \quad(0\le y\le1,\ 0\le b'\le .1,\ t\ge2+y+b'),\label{eq:inc-pay}\\
+ tG(t)&\le .615\quad(t\ge3),\qquad t h(t)\le .28\quad(t\ge0).
+ \label{eq:inc-longpay}
+\end{align}
+Here is the small additional finite check for \eqref{eq:inc-pay}.
+The left side is nondecreasing from \(2\), so test at
+\(u=2+y+b'\le3.1\). For \(2\le u\le2.01\),
+\(m_-(u)>.735\) by \eqref{eq:inc-slope}, since
+\(g_-(u)\ge\kappa-(u-2)\) and \(g_+(u-1)=2/(u-1)-\kappa\).
+This gives at least \(1.47(u-2)\).
+The right side of \eqref{eq:inc-pay} is bounded above by each of
+\[
+ 1.47(u-2),\qquad 1.225(u-2)+.07875 ;
+\]
+for the second use \(y^2\ge y-1/4\) and \(b'\le .1\).
+For \(804\le n\le1240\) compare the lower enclosure of
+\((n/400)(\kappa-g_-(n/400))\) with the first affine expression
+at \(u=(n+1)/400\) for \(n<940\), and the second thereafter.
+These are the integer inequalities in \texttt{MomentPayCells}.
+For \eqref{eq:inc-longpay}, \(tG(t)\) decreases above \(3\) by
+the delayed equations, and the grid gives \(3G(3)\le.615\).
+The \(h\)-bound follows directly from its definition.
+
+If \(2\le v\le3\), take \(y=v-2\) in \eqref{eq:inc-pay}.
+As \(K\ge0\), the negative correction can only improve the
+terminal shortfall bound. Since \(t h(t)a^2\le .30/x^2\),
+\eqref{eq:inc-directed} gives the lower supply
+\[
+ \frac{w}{N}C_p(s,N)
+ \ge \frac{w}{w+.5+6a}
+       \left(2.94 P(y)+1.4 b_*-.30/x^2\right).
+\]
+The expression in parentheses is nonnegative, and even replacing
+the prefactor by \(.89\) pays \eqref{eq:inc-cost}. Indeed
+\(.89\cdot2.94>2.6\), \(P(y)\ge0\), and
+\[
+ 1.246(.31-2e)-.267/x-2.6(.11-e)
+ =.10026+.108e-.267/x>0
+\]
+by \(e\ge-.11\) and \(x\ge6.39\).
+Finally, for \(v\ge3\) both signs are active and
+\[
+ \frac{w}{N}\big(C_p(1,N)-C_p(s,N)\big)
+ \le tG(t)+2a^2t h(t)
+ \le .615+.56(5/32)^2<.63 .
+\]
+Together with \eqref{eq:inc-prime-credit}, this proves
+\eqref{eq:inc-target} and hence Lemma~\ref{lem:rough}.
+
+\paragraph{Verification boundary.}
+Appendix~\ref{app:certificates} describes the exact finite
+certificates. In the formal proof \texttt{MomentNear} and
+\texttt{MomentTailControls} give \eqref{eq:inc-comp};
+\texttt{MomentTransfer} and \texttt{MomentChain} implement
+the signed step. \texttt{MomentConcrete} and \texttt{MomentActual}
+link the finite ramp and infinite schedule. The five inputs to
+\texttt{NumericalInputs.sieve} are the local logarithm enclosures,
+Euler normalization, its rational bracket, the count estimates, and
+this schedule. The count estimates and schedule use the identical
+function \(E\). Finite tables are checked by integer inequalities
+and their real-variable interpretation is proved separately. The
+argument does not take a floating-point margin, a search program's
+success flag, or a numerical sample of signed intervals as a premise.
+

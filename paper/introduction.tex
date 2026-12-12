@@ -1,0 +1,63 @@
+\section{The interval problem}
+\label{sec:intro}
+How many sites in a shifted interval are needed to reproduce a given
+product? Counting multiples of each prime power in the whole interval is
+easy. Choosing a small common subset that preserves those counts is the
+problem. A site can pay many prime-power demands at once, but a careless
+choice can spend the same site more than once on the same prime.
+
+For \(r\) prime and \(j\ge 1\), put
+\[
+ d_{r,j}(C)=\#\{c\in C:r^j\mid c\}.
+\]
+We call this the \emph{layer count} at \(r^j\). For nonzero integers the
+valuation of a product at \(r\) is \(\sum_{j\ge1}d_{r,j}(C)\).
+Matching each layer separately is stronger than matching the sum.
+For example, with \(A=\{30,42\}\) in \([101,142]\), the choice
+\(\{126,130\}\) has product divisible by \(30\cdot42\), but provides
+only one multiple of~\(3\). The choice \(\{120,126\}\) pays every
+layer of \(A\).
+
+\begin{theorem}[Uniform factor-two bound]\label{thm:main}
+Let \(W\in\mathbb Z_{\ge0}\), let \(A\subseteq\{2,\ldots,W\}\), and let \(I\)
+be an interval of \(W\) consecutive integers, with arbitrary integer
+starting point. There is a set \(B\subseteq I\) such that
+\[
+ \card{B}\le 2\card{A},
+ \qquad d_{r,j}(B)\ge d_{r,j}(A)\quad (r\text{ prime},\ j\ge1).
+\]
+In particular, \(\prod_{a\in A}a\) divides \(\prod_{b\in B}b\).
+\end{theorem}
+
+In the original problem take \(W=\max A\) and a positive interval.
+Thus \(2n\) is a valid universal cap for \(n\) inputs, and the least
+universal cap \(g(n)\) satisfies \(g(n)\le2n\). The theorem concerns a
+cap, not a claim that every instance has optimum \(2n\). The difference
+between the cap and a literal fixed cardinality is discussed in
+Section~\ref{sec:context}.
+
+The proof proceeds in two pieces. First we show, without analytic
+estimates, how to pay all prime layers once each sufficiently composite
+input has a distinct, accurately placed fallback site. The placement
+needs just one comparison from sieve theory. Second we prove that
+comparison for every prime, width, and signed shift. The numerical
+work certifies finitely many inequalities used in an induction; it does
+not bound the widths covered by the theorem.
+
+The two places per input come from two matchings, one for each color.
+The difficulty is to make those matchings pay for the two largest
+prime-power blocks as well. A fallback site is a way to finish a
+matching without abandoning an occupied site where a large block
+has already been paid.
+
+\begin{lemma}[Shifted rough-number comparison]\label{lem:rough}
+For a prime \(p\), let \(R_p(J)\) count integers of \(J\) with no
+prime divisor at most \(p\). If \(J\) consists of \(N\) consecutive
+integers, then \(R_p(J)\ge Q_p(N)\), where \(Q_p(N)\) counts the
+positive integers at most \(N\) that avoid all prime divisors at most
+\(p\) and have at least two distinct prime divisors.
+\end{lemma}
+For \(N\le p^2\) the right side is zero. The proof for all larger \(N\)
+is given in the analytic part below. Notice that the filter includes
+\(p\) itself. In the combinatorial argument this is what fixes the
+exponent of the last retained prime, not just its presence.

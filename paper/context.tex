@@ -1,0 +1,44 @@
+\section{Relation to previous statements}\label{sec:context}
+
+The question concerns the number of factors needed to cover a
+\emph{product}. It does not require a different multiple for each input.
+Erd\H{o}s and Sur\'anyi studied both questions in their original paper
+\cite{ES1959}. The original inputs may include \(1\); deleting it
+does not change the target product, and can only decrease the required cap.
+For the product question, let $\tau(A,I)$ be the minimum
+size of a subset of $I$ whose product is divisible by the product of $A$.
+Write $g(n)$ for the supremum of $\tau(A,I)$ over sets of $n$ distinct
+integers at least $2$ and runs of $\max A$ consecutive positive integers.
+This is the least universal cap. A single exact cardinality for all
+instances would not work: the inputs $\{2,\ldots,n+1\}$ allow only
+$n+1$ sites, whereas other instances require more than $(2-\varepsilon)n$
+sites for each fixed $\varepsilon>0$ and all sufficiently large $n$
+\cite{ES1959,E1992}. Within a run of length $W$, however, any valid
+choice of at most $2n$ sites can be enlarged to exactly $\min(2n,W)$
+by adjoining unused sites.
+
+Erd\H{o}s \cite[pp.~34--35]{E1992} distinguished the asymptotic question
+from the bound $g(n)\le 2n$. The distinction lies in the quantifiers.
+Later upper bounds include Chen's explicit linear bounds \cite{Chen708},
+the bound \(6n+\pi(12n)\) in \cite{TripodoSix}, and Lee's
+\((3.46+o(1))n\) bound \cite{Lee346}.
+The Lean theorem of \texttt{begcdn} \cite{begcdn708,begcdnReceipt}
+gives, for every $\varepsilon>0$, a threshold $n_0(\varepsilon)$ beyond
+which $g(n)\le(2+\varepsilon)n$. A preprint by
+\texttt{troeger-antigravity} and Tr\"oger \cite{Troeger708} states the
+bound $2|A|$ for every sufficiently large width $W$ and every
+$A\subseteq\{2,\ldots,W\}$ in a positive run of that width. This gives
+the exact coefficient for all sufficiently large $n$, since
+$\max A\ge n+1$. The preprint does not specify an effective threshold.
+
+Here the bound holds for every width, with no threshold on $n$.
+The lower bound above shows that no smaller constant can replace
+$2$ uniformly. This does not assert that $g(n)=2n$.
+
+The sieve comparison is related to the study of integers free of small
+prime factors \cite{Buchstab1937} and to interval sieves for
+Jacobsthal's function \cite{OpenAIJacobsthal}. The distinction here is
+that a single surviving integer need not suffice: the number of survivors
+must meet a prescribed demand in \emph{every} translate. We establish
+the comparison directly, without invoking an asymptotic remainder
+estimate from either source.

@@ -1,0 +1,11 @@
+/.lake/
+/build/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.log
+/paper/*.aux
+/paper/*.blg
+/paper/*.out

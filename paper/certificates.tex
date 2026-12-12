@@ -1,0 +1,230 @@
+\section{Finite certificates and their verification}
+\label{app:certificates}
+
+The two cutoffs have different purposes. At \(600\) the finite signed
+sieve supplies the initial error bounds for the continuous comparison.
+At \(Y=250000\) the arithmetic estimates for the prime product and its
+correction pass from a finite calculation to inequalities valid on an
+unbounded interval. Neither cutoff restricts the length or the translation
+of the interval in the theorem. We describe the obligations checked at
+these interfaces. All terminating decimals in this appendix denote
+rationals.
+
+\subsection{Arithmetic conventions}
+
+Write \(S=10^{16}\), \(\gamma\) for Euler's constant, and
+\(\kappa=\exp(-\gamma)\). A lower or upper integer entry \(b\) in the
+sieve and prime tables represents \(b/S\). For example, to bracket
+\(\log n\) for \(n\ge1\), put \(k=\lfloor\log_2 n\rfloor\).
+For \(y\le x\le2y\), \(y>0\), set
+\[
+ v=\left\lfloor\frac{S(x-y)}{x+y}\right\rfloor,\qquad
+ b_0=v,\qquad b_{i+1}=\left\lfloor\frac{b_i v^2}{S^2}\right\rfloor,
+ \qquad
+ L(x,y)=\sum_{i=0}^{19}\left\lfloor\frac{2b_i}{2i+1}\right\rfloor .
+\]
+The logarithm enclosure used in the prime enumeration is
+\[
+ l_n=L(n,2^k)+kL(2,1),\qquad h_n=l_n+10000(k+1),
+ \qquad l_n\le S\log n\le h_n .
+\]
+The last inequality follows from the two bounds for the logarithm
+series with argument \((x-y)/(x+y)\le1/3\), including the rounding
+errors in the recurrence (\texttt{SlimSeries}, \texttt{SlimAllLog}).
+In particular the displayed padding is not an empirical tolerance.
+The normalization checks give
+\[
+ 5614589688958881\le S\kappa\le5614595303608086,\qquad
+ .57\le\gamma\le .58 .
+\]
+
+\begin{center}
+\small\raggedright
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.25\linewidth}p{.32\linewidth}p{.34\linewidth}@{}}
+\toprule
+Certificate & Exact domain & Obligation discharged\\
+\midrule
+\texttt{SlimRun}, \texttt{SlimAlt}
+ & \(109\) prime rows through \(599\); \(0\le j\le192\)
+ & Signed error recurrence, power tail and short and long comparisons\\
+\texttt{MomentRaw}
+ & \(800\le j<3600\) and \(380\le j<3600\)
+ & Two sets of local inequalities on cells of width \(1/400\)\\
+\texttt{RampFullTrace}
+ & \(22044\) primes through \(Y\)
+ & Ordered enumeration, product and correction updates, weighted sums\\
+\texttt{StampTrace}
+ & \(22191\) prime powers; \(185\) consecutive pages
+ & Bounds for the centered sum and prime count over all integers from \(41\) to \(Y\)\\
+\texttt{FloorComplete}
+ & Three pairs of signed inequalities
+ & Inputs to the floor estimates for every real \(X\ge Y\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Signed sieve through 600}
+
+Let \(V(p)=\prod_{q\le p}(1-1/q)\), with products indexed by primes.
+For real \(r\) and \(T>0\), let \(C_p(r,T)\) count the integers in
+\([r,r+T)\) divisible by no prime at most \(p\), and set
+\(D_p(r,T)=V(p)-C_p(r,T)/T\). At a prime \(p\), removing its multiples
+gives the exact update
+\[
+ D_p(r,T)=D_{p-1}(r,T)-p^{-1}D_{p-1}(r/p,T/p).
+\]
+This identity uses real endpoints even when the original data are
+integral. The two columns \(F_j,U_j\) bound \(S D_p,-S D_p\),
+respectively, \emph{whenever} \(4\log T\ge j\), not just at equality.
+
+For clarity, one transition from the preceding row to the row for \(p\)
+is as follows. Let \(H,H'\) be the old and new upper entries for
+\(SV\), updated by \(H'=\lceil H(p-1)/p\rceil\); the lower entry uses
+the floor. Put \(s=\lceil4h_p/S\rceil\). For \(j\ge s\),
+\[
+ F'_j=\min\{H',F_j+\lceil U_{j-s}/p\rceil\},
+ \qquad U'_j=U_j+\lceil F_{j-s}/p\rceil.
+\]
+For \(j<s\), use \(F'_j=H'\) and \(U'_j=U_j+\lceil H/p\rceil\).
+The initial row at \(2\) uses \(F_j=U_j=
+\lceil S(100000/128402)^j\rceil\), obtained from the error in counting
+odd integers. Two further entries bound the same signed errors multiplied
+by \((\log T/48)^8\) for \(\log T\ge48\). Initialize both by
+\(F_{192}=U_{192}\): the function \(e^{-w}(w/48)^8\) decreases for
+\(w\ge48\) and equals \(e^{-48}\) at the initial endpoint.
+In their update the contribution
+from the opposite sign is bounded by the larger of its old tail entry
+and its entry at \(192-s\), multiplied by
+\[
+ \frac{1}{p}\left(\frac{48S}{48S-h_p}\right)^8
+\]
+and rounded upwards. These alternatives distinguish whether or not the
+child length is itself in the tail.
+
+The signed comparison uses the direct parity argument at \(2\).
+For odd \(p\) and \(p^2<N<p^3\), the positive demand is bounded by
+products of two distinct primes greater than \(p\); at \(3\) it is
+empty. For the other rows the cost used in the final proof is
+\texttt{Slim.altCost} in \texttt{SlimAlt}, not the earlier price also checked by
+\texttt{SlimChecks}. The long comparison includes \(N=p^3\).
+Since \(600\) is composite, the last row supplies the bounds at \(600\).
+The profile checks in \texttt{MomentRaw} concern a different variable:
+the two active ranges begin at \(2\) and \(19/20\), respectively.
+\texttt{MomentNear} converts the rational inequalities into bounds on
+whole cells; \texttt{MomentFull} uses a separate analytic estimate from
+\(9\) onwards.
+
+\subsection{Arithmetic interfaces at \texorpdfstring{\(Y\)}{Y}}
+
+For \(600\le n\le Y\) define
+\[
+ R(n)=\frac{64}{1000}\sum_{600<p\le n}\frac1p .
+\]
+The checked update leaves \(R\) unchanged at composite indices and
+adds \(.064/p\) at a prime \(p>600\). Its other obligations are
+\[
+ \frac3{20}\le\frac{V(600)}{\kappa}\le\frac5{32},\qquad
+ \log p\le\frac{\kappa}{V(p-1)},\qquad
+ \frac{\kappa}{V(p)}\le\log p+.06,\qquad
+ .041\le R(Y)\le .043 ,
+\]
+where the inequalities involving \(p\) hold at every prime
+\(600<p\le Y\). With \(\Lambda\) the von Mangoldt function, put
+\[
+ \begin{aligned}
+ E(X)&=\sum_{d\le X}\frac{\Lambda(d)}d-\log X+\gamma,\\
+ F(X)&=\sum_{d\le X}\frac{\Lambda(d)}d\log(X/d)
+          -\tfrac12\log^2 X+\gamma\log X,\\
+ B(X)&=\sum_{d\le X}\frac{\log d}{d}-\tfrac12\log^2 X .
+ \end{aligned}
+\]
+The endpoint checks are
+\[
+ |E(Y)|\le .001,\qquad -.262\le B(Y)-F(Y)\le-.259.
+\]
+The weighted prime-power sums are grouped by prime base. For the
+ordinary sum in \(B\), \texttt{RampActualAnchor} uses the first
+\(1000\) terms and the certified bound
+\[
+ \left|B(Y)-B(1000)+\tfrac12
+ \left(\frac{\log1000}{1000}-\frac{\log Y}{Y}\right)\right|
+ \le .000003 .
+\]
+Thus the ordinary sum need not be recomputed term by term to \(Y\).
+The uniform inputs beyond the cutoff are different: the floor
+certificates yield \(|E(X)|\le .11\),
+\(-.292\le B(Y)-F(X)\le-.231\) and
+\(.916X\le\sum_{d\le X}\Lambda(d)\le1.081X\) for \(X\ge Y\).
+In particular the tighter endpoint estimates are not extrapolated.
+
+\subsection{Verification between consecutive prime powers}
+
+It is important to check \(E(n)\) between primes, not merely at primes
+or at the endpoint. The integer certificate lists pairs \((p,e)\) in
+strictly increasing order of \(p^e\), checking primality, \(e>0\) and
+\(p^e\le Y\). Completeness follows by cardinality. The separate prime
+enumeration checks the gaps as well as the listed primes, including
+the final gap after \(249989\). It gives \(22044\) primes. A proper
+power has \(p\le500\) and \(2\le e\le17\), since \(2^{18}>Y\).
+Filtering this rectangle by primality and \(p^e\le Y\) gives \(147\)
+entries. This upper bound on the number of proper powers suffices:
+the strictly increasing list already contains \(22044+147\) valid
+values. This is the argument of \texttt{StampEnumeration}.
+
+At the mark \(u=p^e\), increase the count \(c\) by one if \(e=1\)
+and leave it unchanged otherwise. Add \(\lfloor l_p/u\rfloor\) and
+\(\lceil h_p/u\rceil\) to the lower and upper running sums \(A_-,A_+\),
+respectively, initially zero. Let \(v\) be one less than the next
+mark, or \(Y\) for the last mark. Both \(\pi(n)=c\) and the sum
+bracketed by \(A_-/S,A_+/S\) are constant on \([u,v]\).
+For every cell with \(v\ge41\) the replay checks \(u\ge41\) and
+\[
+ \begin{aligned}
+ 100A_{+}+47S&\le100l_u,&100h_v&\le100A_{-}+68S,\\
+ 10c h_v&\le13uS,&9vS&\le10c l_u .
+ \end{aligned}
+\]
+Monotonicity of the logarithm and the bracket for \(\gamma\) give
+\(|E(n)|\le .11\) and \(.9n\le\pi(n)\log n\le1.3n\) throughout
+the cell. The smaller prime-count table supplies the upper estimate
+from \(5\) and the lower from \(27\) below this range.
+
+For completeness, put \(P(n)=\pi(n)\log n\) and
+\(\psi(n)=\sum_{d\le n}\Lambda(d)\). The powers of one prime contribute
+at most \(\log n\), so \(\psi(n)\le P(n)\). For the upper estimate,
+induct from \(1000\) simultaneously on
+\[
+ P(n)-\psi(n)\le n/5+1300,\qquad P(n)\le1.3n .
+\]
+The first initial bound follows from the second and \(\psi\ge0\).
+At a prime the new logarithmic term cancels, and a proper power
+can only decrease the difference. Thus its increment is at most
+\(\pi(n)\log(1+1/n)\le1/5\), since \(\log1000>6.5\).
+The second bound follows from the cells through \(Y\), and thereafter
+from \(1.081n+n/5+1300\le1.3n\). The lower estimate follows there
+from the lower bound for \(\psi\). This explains the passage from
+the finite check to the all-integer interface \texttt{Counts}.
+
+\subsection{Scope of the formal check}
+
+The finite calculations are proofs by kernel reduction of integer
+predicates; external programs that produce the tables are not premises.
+\texttt{StampCompose} links their interpretations to the analytic
+schedule, and \texttt{StampActual} specializes the normalization and
+floor certificates. The final module \texttt{Unrestricted708}
+discharges the remaining arithmetic data. Its declarations
+\texttt{cover}, \texttt{two\_n} and \texttt{signed} state existence,
+the bound for the least covering size, and the signed interval
+version, respectively. The declarations \texttt{main},
+\texttt{parts\_i} and \texttt{parts\_ii} also check the corresponding
+asymptotic and exact formulations of the two Formal Conjectures
+drafts. They do not assert upstream acceptance.
+
+The source check used Lean 4.31.0-rc1 (commit \texttt{fd0099491569}) with the matching Mathlib environment
+and \texttt{--trust=0}. The axiom reports for these six declarations
+list only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The public source was also rebuilt module by module with Lean 4.35.0-rc2
+(commit \texttt{11acb17ec6b0}), pinned Mathlib \texttt{065356127b1d},
+and \texttt{--trust=0}; the same six axiom reports passed.
+

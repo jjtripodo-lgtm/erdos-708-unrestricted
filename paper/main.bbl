@@ -1,0 +1,74 @@
+\begin{thebibliography}{{Ope}26}
+
+\bibitem[{beg}26]{begcdn708}
+{begcdn}.
+\newblock {erdos-708}: {PrizeStatement.lean}.
+\newblock Lean source, \texttt{Erdos708.PrizeStatement.main}, 2026.
+\newblock
+  \url{https://github.com/begcdn/erdos-708/blob/bb2a4ae985/PrizeStatement.lean}.
+
+\bibitem[Buc37]{Buchstab1937}
+A.~Buchstab.
+\newblock Asymptotische absch{\"a}tzung einer allgemeinen zahlentheoretischen
+  {Funktion}.
+\newblock {\em Rec. Math. [Mat. Sbornik] N.S.}, 2(44)(6):1239--1246, 1937.
+\newblock In Russian. \url{https://www.mathnet.ru/eng/sm5649}.
+
+\bibitem[Che26]{Chen708}
+Haoyu Chen.
+\newblock Explicit upper bounds for the {Erd\H{o}s--Sur\'anyi} function
+  {$g(n)$}.
+\newblock Preprint and Lean formalization, 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.22267395};
+  \url{https://github.com/chy4pro/erdos-708-explicit-upper-bounds}.
+
+\bibitem[Erd92]{E1992}
+P.~Erd{\H{o}}s.
+\newblock Some of my forgotten problems in number theory.
+\newblock {\em Hardy--Ramanujan Journal}, 15:34--50, 1992.
+\newblock \url{https://doi.org/10.46298/hrj.1992.125}.
+
+\bibitem[ES59]{ES1959}
+P{\'a}l Erd{\H{o}}s and J{\'a}nos Sur{\'a}nyi.
+\newblock Megjegyz{\'e}sek egy versenyfeladathoz.
+\newblock {\em Matematikai Lapok}, 10:39--48, 1959.
+\newblock In Hungarian, with summaries in Russian and German.
+  \url{https://www.renyi.hu/~p_erdos/1959-07.pdf}.
+
+\bibitem[{Is }26]{begcdnReceipt}
+{Is it solved?}
+\newblock Erd{\H{o}}s {\#}708, weak form: {$g(n)\le (2+o(1))n$} ({begcdn}).
+\newblock Lean build receipt \texttt{a120fef1655b}, revision
+  \texttt{bb2a4ae985}, 6 December, 2026.
+\newblock \url{https://isitsolved.com/lean/receipts/a120fef1655b}.
+
+\bibitem[Lee26]{Lee346}
+Hanul Lee.
+\newblock A coefficient-3.46 bound for the {Erd\H{o}s--Sur\'anyi} interval
+  product problem.
+\newblock aiXiv, \texttt{2612.02211v1}, 2026.
+\newblock \url{https://aixiv.online/abs/2612.02211}.
+
+\bibitem[{Ope}26]{OpenAIJacobsthal}
+{OpenAI}.
+\newblock A quadratic bound for {Jacobsthal}'s function.
+\newblock OpenAI Math Release preprint, 25 September, 2026.
+\newblock
+  \url{https://github.com/openai/math/blob/main/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf}.
+
+\bibitem[Tri26]{TripodoSix}
+John Tripodo.
+\newblock A coefficient-six bound for the {Erd\H{o}s--Sur\'anyi} interval
+  product problem.
+\newblock Hexagon, \texttt{2611.01306v1}, 2026.
+\newblock \url{https://hexagonmath.org/2611.01306v1}.
+
+\bibitem[tT26]{Troeger708}
+{troeger-antigravity} and Manuel Tr{\"o}ger.
+\newblock Erd{\H{o}}s {\#}708: Exact two-slot divisibility in shifted intervals
+  ({$g(n)\le 2n$} for all sufficiently large {$n$}).
+\newblock Preprint, Is it solved?, iis:2612.01265, 12 December, 2026.
+\newblock
+  \url{https://isitsolved.com/journal/2612.01265/erdos-708-exact-two-slot-divisibility-in-shifted-intervals}.
+
+\end{thebibliography}

@@ -1,0 +1,302 @@
+\section{Elementary prime estimates and normalization}
+\label{app:normalization}
+
+The constants in the sieve have two different origins. A finite family of
+floor inequalities controls the error uniformly beyond the arithmetic
+cutoff. A limiting argument identifies the constant in the prime product;
+no rate of convergence from that argument is used. We give both proofs.
+Here \(Y=250000\), \(H_n=\sum_{j=1}^n1/j\),
+\(\gamma=\lim(H_n-\log n)\), and \(\kappa=e^{-\gamma}\).
+Write \(\Lambda(p^a)=\log p\) for primes \(p\) and \(a\ge1\), with
+\(\Lambda=0\) elsewhere. For real \(X\ge1\) set
+\[
+ \begin{aligned}
+ \psi(X)&=\sum_{d\le X}\Lambda(d),\quad
+ E(X)&=\sum_{d\le X}\frac{\Lambda(d)}d-\log X+\gamma,\\
+ F(X)&=\int_1^X E(v)\,\frac{dv}{v},\quad
+ B(X)&=\sum_{d\le X}\frac{\log d}{d}-\frac{\log^2 X}{2}.
+ \end{aligned}
+\]
+
+\subsection{From floor inequalities to the three estimates}
+
+\begin{lemma}\label{lem:floor-uniform}
+For all real \(X\ge Y\),
+\[
+ |E(X)|\le .11,\qquad -.292\le B(Y)-F(X)\le-.231,\qquad
+ .916X\le\psi(X)\le1.081X.
+\]
+\end{lemma}
+
+\begin{proof}
+First \(\psi(X)\le1.4X\) for every \(X\ge1\). Indeed,
+\(L_n=\operatorname{lcm}(1,\ldots,n)\) satisfies
+\(L_n\mid L_m\binom nm\) for \(m=\lceil n/2\rceil\):
+each prime has at most one power in \((m,n]\), and this power gives a
+unit in the factorial valuation of the binomial coefficient.
+The integer test \(L_n^{125}\le2^{252n}\) for \(1\le n\le125\)
+is reproduced by starting at \(L_0=1\) and replacing \(L\) by
+\(Ln/\gcd(L,n)\) at each step. For \(n\ge126\) it follows inductively
+from \(252m+125n\le252n\). Take logarithms and use
+\(\psi(n)=\log L_n\) and \(252\log 2<175\).
+
+Define the positive functional
+\[
+ T_X(f)=X^{-1}\sum_{d\le X}\Lambda(d) f(X/d).
+\]
+Use the three test functions \(f_E(t)=t\),
+\(f_F(t)=t(H_{\lfloor t\rfloor}-\log t)\), and \(f_P(t)=1\),
+whose respective linear terms have coefficients \(r=1,\gamma,0\).
+Since \(\sum_{d\mid n}\Lambda(d)=\log n\), interchanging finite sums gives
+\[
+ T_X(f_E)-\log X=E(X)-\gamma,\quad
+ T_X(f_F)-\gamma\log X=B(X)-F(X),\quad
+ T_X(f_P)=\psi(X)/X .
+\]
+In the middle identity one uses
+\(F(X)=\sum_{d\le X}(\Lambda(d)/d)\log(X/d)-\tfrac12\log^2X+\gamma\log X\).
+As \((\log t)/t\) decreases for \(t\ge Y\), comparison with its integral
+gives \(0\le B(Y)-B(X)\le(\log Y)/Y<28/Y\).
+
+Consider the two kernels of width \(k\ge1\)
+\[
+ A_k(t)=\lfloor t/k\rfloor,\qquad
+ D_k(t)=\sum_{j\le t/k}(1-jk/t)
+       =A_k(t)-\frac{k A_k(t)(A_k(t)+1)}{2t}.
+\]
+Associate to each kernel its slope \(s\) and constant \(b\):
+\[
+ (s_A,b_A)=\left(\frac1k,\frac{-\log k-1}{k}\right),\qquad
+ (s_D,b_D)=\left(\frac1{2k},\frac{-\tfrac12\log k-\tfrac34}{k}\right).
+\]
+For \(K=A_k,D_k\) one has
+\[
+ \big|T_X(K)-s_K\log X-b_K\big|\le14/Y.
+\]
+In fact, putting \(z=X/k\), the divisor identity gives
+\(XT_X(A_k)=\sum_{n\le z}\log n\); for \(D_k\) it gives the same sum
+with weights \(1-n/z\), hence its average over cutoffs in \([0,z]\).
+The first sum differs from \(\int_0^z\log u\,du\) by at most
+\(1+\log X\): use the upper and lower rectangles on \([1,\lfloor z\rfloor]\)
+and the last incomplete interval, or \(z(1-\log z)\le1\) if \(z<1\).
+The averaged error has the same bound. Divide by \(X\) and use monotonicity
+of \((1+\log X)/X\).
+
+For a sign \(\sigma\in\{1,-1\}\) choose a sum \(P=\sum c_i K_i\)
+from the data below, and write \(s=\sum c_i s_i\), \(b=\sum c_i b_i\),
+\(M=\sum|c_i|\). The certificate uses \(\delta=1/4000000\) and checks
+\[
+ |s-r|\le\delta,\qquad \sigma(f(t)-P(t))\le e\quad(1\le t\le300).
+\]
+To obtain an exact slope, replace \(P\) by \(Q=P+(r-s)A_1\).
+The compact error increases by at most \(300\delta\).
+For \(t>300\), a bound on \(\sigma(f-Q)\) is
+\[
+ d=R+\delta+\sum_{A}(\sigma c_i)_+
+       +\sum_D\left(\frac{\sigma c_i}{2}
+                     +\frac{k_i(-\sigma c_i)_+}{2400}\right),
+ \qquad (u)_+=\max(u,0),
+\]
+where \(R=0,.58,\sigma\) for \(E,F,P\), respectively.
+Indeed \(s_A t-A_k(t)=\{t/k\}\) and
+\(s_D t-D_k(t)=\tfrac12-k\{t/k\}(1-\{t/k\})/(2t)\).
+For the harmonic term let \(h_n=H_n-\log n-1/(2n)\).
+The trapezoid error for \(1/t\) on \([n,n+1]\) gives
+\(1/(6(n+1)^3)\le h_{n+1}-h_n\le1/(6n^3)\).
+Summing by integral comparison yields
+\[
+ \frac1{12(n+1)^2}\le\gamma-h_n
+     \le\frac1{12n^2}+\frac1{6n^3}.
+\]
+At \(n=1000\) this gives \(.57721564\le\gamma\le.57721571\);
+at \(n=\lfloor t\rfloor\ge300\), using \(0\le\log(t/n)\le1/n\),
+it gives \(|f_F(t)-\gamma t|\le.58\).
+
+All six \(d\)'s are nonnegative. The part with \(X/d'>300\)
+in the defining sum for \(T_X\) has weight at most \(1.4/300\).
+Applying the kernel bounds to \(Q\) thus gives
+\begin{equation}\label{eq:floor-price}
+ \sigma\big(T_X(f)-r\log X\big)
+ \le \sigma b+\delta+(M+\delta)\frac{14}{Y}
+        +1.4\left(e+300\delta+\frac{d}{300}\right).
+\end{equation}
+The following table gives upper bounds; the last column bounds the
+right side of \eqref{eq:floor-price}. The middle column is explained below.
+\[
+\begin{array}{c|r|r|r}
+ f,\sigma & e & \text{grid upper bound} & \text{total upper bound}\\ \hline
+ E,+ & .00005 & .000001 & -.47124\\
+ E,- & .01205 & .011385 &  .68206\\
+ F,+ & .00870 & .008567 & -.23200\\
+ F,- & .00005 & .000001 &  .29010\\
+ P,+ & .00005 & .000001 & 1.08057\\
+ P,- & .00005 & .000001 & -.91623
+\end{array}
+\]
+Together with the three identities and the bound on \(B(Y)-B(X)\)
+these inequalities prove the lemma.
+\end{proof}
+
+\paragraph{Reproducing the six inequalities.}
+The data here use rounded coefficients, with slack checked anew, to
+keep the printed certificate short. Each entry \(a:b\) means
+\(k=|a|/2\), \(c=b/10^8\), and kernel \(A\) for \(a>0\) or \(D\) for \(a<0\).
+Each of the six lists continues on the indented lines.
+For \(j=2,\ldots,600\), freeze all floor values at \(t=j/2\):
+\(m_i=\lfloor j/|a_i|\rfloor\) and \(n=\lfloor j/2\rfloor\).
+Compute
+\[
+ U=\sum_i c_i m_i,\qquad W=\sum_{D} c_i k_i m_i(m_i+1)/2 .
+\]
+For \(i=64j,\ldots,64(j+1)\), set \(t=i/128\) and take the maximum of
+\(\sigma(f(t)-U+W/t)\), using \(H_n\) in \(f_F\) even at the right endpoint.
+This gives the grid column. To cover the intervening real points,
+multiply the discrepancy by \(t\); the kernel part becomes affine.
+The second derivatives of \(tf_E,tf_P,tf_F\) are \(2,0,2(H_n-\log t)-3\),
+respectively, of absolute value at most \(3\) since
+\(\log(n+1)\le H_n\le1+\log n\). Interpolation adds at most
+\(3/(8\cdot128^2)\) after dividing by \(t\ge1\), less than the slack in
+each row. Both one-sided values at a jump are thus accounted for.
+
+For exact arithmetic, sum \(H_n\) rationally. For \(x=2^a u\), \(1\le u<2\),
+use \(\log x=a\log2+\log u\), evaluating both logarithms by
+\(2\sum_{i=0}^{23}z^{2i+1}/(2i+1)\), \(z=(u-1)/(u+1)\)
+(with \(u=2\) for \(\log2\)). Add the interval
+\([0,2z^{49}/(49(1-z^2))]\) for the tail. Substitute the two bounds for
+\(\gamma\) when testing the slope. This specifies only rational
+comparisons, including those for the last column.
+{\scriptsize
+\begin{verbatim}
+E+ 2:100000000 -2:150000000 -3:100000000 4:-100000000 -4:-50000000 -5:100000000
+   6:-100000000 -6:-33333333 7:-16666667 10:-100000000 -10:-60000000 11:-6666667
+   12:100000000 14:-82089061 -14:-17992891 15:-44746 16:-5200415 17:-3111802 19:-84196
+   20:95928088 21:15361668 22:-32337802 23:-42938163 24:-20425943 25:-2474088 26:-5103455
+   28:52074284 29:2210974 30:41164201 31:-1126057 32:2067516 33:6245929 34:-13830932
+   35:5892819 37:-45107646 38:-10586929 42:8536597 43:-15361267 47:-10547251 48:-6202330
+   52:5103455 53:732694 54:19178887 55:4821257 56:17819008 57:-1476266 58:-247982
+   60:-12308031 -60:-211367694
+E- 2:87500000 -2:187500000 -3:50000000 4:-86866004 -4:-43205968 5:507197 -5:29475835
+   6:-83318510 -6:-66592551 -7:33492578 8:2614723 9:1053593 10:-86216089 -10:-50855866
+   -11:11167644 12:36253796 14:-25126989 15:103002 16:-3432783 18:-1746095 20:34710990
+   21:-461936 22:-24649423 23:184883 24:-8748226 25:-2360279 26:-22887298 28:23591909
+   30:22741631 31:-2661318 34:-6624622 35:-6353824 36:-4644027 37:-8463985 38:-13254298
+   39:1341893 40:7042110 42:22012420 43:-13792244 44:7288480 52:6456902 55:-463625
+   57:3920583 -60:118412653
+F+ 2:100000000 -2:-14464720 3:-4312959 -3:-86944468 4:-625886 -4:-12562365 5:-271803
+   -5:-38591601 6:2016378 -6:54723102 -7:-45950202 8:33966 -8:10595337 9:2056398
+   -9:21251153 10:1344561 12:-360848 13:-344660 14:-223821 15:1245516 16:2983008
+   18:-1850304 19:-669766 20:-756514 21:696518 22:348927 23:536965 24:1064556 25:-83967
+   30:-795291 31:-166347 32:-946700 34:396634 35:367801 36:1123063 37:292456 38:661189
+   39:1436533 44:105799 47:268963 48:-539524 49:353573 50:-14755 52:193425 53:424822
+   54:20966 56:177217 57:514492 58:544247 60:913739 -60:-2366469
+F- 2:100000000 -2:-32459299 -3:-89599147 -4:38672074 5:-266930 -5:-89691453 -6:100054700
+   7:272209 -7:-38535244 -8:-24680109 9:-150439 -9:-867731 10:266930 -10:42879698 11:488313
+   12:224985 -12:-21936823 13:-795686 14:-760522 15:266930 -15:23035885 16:3112266
+   17:430932 18:563069 19:187502 20:-1258485 21:-272209 23:73678 24:-126025 26:795686
+   27:230196 28:488313 29:579446 32:-2537683 33:-1372476 34:-430932 35:101255 36:462130
+   37:136394 39:234684 -42:-4131343 45:-192677 48:-300865 51:-88175 53:-385929 54:-47270
+   55:-256519 57:119785 59:267508 60:403529
+P+ 2:100000000 4:-100000000 6:-100000000 10:-96391419 11:-3608581 12:100000000
+   14:-100000000 20:96391419 22:-21351755 23:-39990639 24:-21398179 25:-13650845
+   26:-8867890 27:1560515 28:56597734 29:5421303 30:41679759 33:3608581 34:-18428711
+   37:-42790337 38:-11030649 39:-3403259 42:18897271 43:-18283979 46:-10440580 47:-4886100
+   48:-3654847 52:12203846 54:12080697 56:20446291 60:-5990610 -60:-230191519
+P- 2:100000000 4:-100000000 6:-100000000 10:-100000000 12:40296952 13:-2906161 14:-37390791
+   -18:-39276897 20:43639340 21:-1227403 22:-35270683 23:1397202 24:-1102556 25:-4374683
+   26:-28366808 27:1007100 28:27790157 29:-277031 30:27048276 31:-3448969 32:-1189637
+   34:-7141058 35:-7557483 36:-8493291 38:-19990168 39:4337303 40:11264631 42:31403907
+   43:-19796602 44:14256132 47:-942847 52:9023180 55:-4553675 57:4870206 58:149814
+   -60:153179899
+\end{verbatim}
+}
+
+\subsection{Identifying both constants}
+
+Here are short proofs of the two limiting identities. The same
+constant appears because both arguments involve
+\[
+ \int_0^\infty e^{-u}\log u\,du=-\gamma .
+\]
+Indeed, replace \(e^{-u}\) by \((1-u/m)_+^m\), dominated by \(e^{-u}\).
+The integral is then \(m(\log m-H_{m+1})/(m+1)\), by substituting
+\(u=mv\) and integrating by parts using
+\((1-(1-v)^{m+1})/(m+1)\) as primitive. Dominated convergence proves
+the assertion.
+
+\paragraph{The prime product.}
+Put \(V_n=\prod_{p\le n}(1-1/p)\).
+By Lemma~\ref{lem:floor-uniform},
+\(\sum_{d\le x}\Lambda(d)/d=\log x+O(1)\) for \(x\ge2\).
+Partial summation with \(1/\log x\) now gives
+\[
+ J(x)=\sum_{2\le d\le x}\frac{\Lambda(d)}{d\log d}
+     =\log\log x+C+O(1/\log x),
+\]
+since the bounded error has an integrable weight \(1/(x\log^2x)\).
+For \(h>0\), unique factorization and absolute convergence give
+\[
+ \log\sum_{n\ge1} n^{-1-h}
+   =\sum_{p,a\ge1}\frac{1}{a p^{a(1+h)}}
+   =\int_0^\infty J(e^{u/h})e^{-u}\,du ,
+\]
+where \(p\) ranges over primes. By integral comparison the left side is
+\(-\log h+o(1)\). On the right the range \(u<h\log2\) contributes
+zero; substituting the asymptotic formula on the rest gives
+\(-\log h+C-\gamma+o(1)\). Indeed the integrated error is bounded by
+a constant times \(h\int_{h\log2}^\infty e^{-u}\,du/u=o(1)\).
+Thus \(C=\gamma\). The difference \(-\log V_n-J(n)\) tends to zero:
+the omitted geometric tails for \(p\le\sqrt n\) cost at most \(2/n\)
+per prime and for \(p>\sqrt n\) at most \(2/p^2\) per prime.
+This proves \(V_n\log n\longrightarrow\kappa\) without any prime
+distribution theorem.
+
+\paragraph{The two delay profiles.}
+Set \(g_-(t)=\kappa\) for all \(t\le2\) and
+\(g_+(t)=2/t-\kappa\) on \([19/20,2]\). The constant lower profile
+has \(m_-=M_-=0\) strictly below \(2\), as used in the short-child
+comparisons. Successive integration on unit intervals defines
+unique continuous profiles by
+\[
+ (t g_\pm(t))'=-g_\mp(t-1)\quad(t>2).
+\]
+The initial formula for \(g_+\) continues to \(3\).
+Write \(H(t)=t(g_-+g_+)(t)\) and
+\(\omega(t)=\kappa-(g_-(t)-g_+(t))/2\).
+On \([1,2]\) we have \(H=2\), \(\omega=1/t\); thereafter
+\[
+ H'(t)=-H(t-1)/(t-1),\qquad (t\omega(t))'=\omega(t-1).
+\]
+Differentiating and checking at \(2\) gives
+\((t-1)H(t)=\int_{t-1}^{t}H(v)\,dv\). A first zero is therefore
+impossible. Hence \(H\) is positive and nonincreasing, and
+\(H(t)\le H(t-1)/(t-1)=(g_-+g_+)(t-1)\) for \(t\ge2\).
+
+On \([k,k+1]\), \(k\ge2\), integration expresses \(\omega(t)\) as
+a convex combination of \(\omega(k)\), with weight \(k/t\), and values
+on \([k-1,k]\). The ranges are nested; removing the common weight
+\(k/(k+1)\) at \(\omega(k)\) shows that their diameters decrease by
+a factor at most \(1/(k+1)\). Thus \(\omega(t)\to L\) with
+\(t|\omega(t)-L|\to0\).
+For \(s>0\) set \(A(s)=\int_1^\infty e^{-st}\omega(t)\,dt\).
+Integrating the last delay equation by parts, including the initial
+segment where \(t\omega(t)=1\), gives
+\[
+ -sA'(s)=e^{-s}(1+A(s)),\qquad
+ \log(1+A(s))=\int_s^\infty e^{-u}\frac{du}{u}.
+\]
+All operations at positive \(s\) are justified by \(1/2\le\omega\le1\).
+A further integration by parts gives
+\(\log s+\log(1+A(s))\to-\gamma\) as \(s\downarrow0\).
+Since \(sA(s)\to L\) by dominated convergence after the change
+\(u=st\), we have \(L=\kappa\).
+
+Finally \(t(g_--g_+)(t)\to0\). If either profile first vanished,
+the other would be positive there, since \(H>0\). On the following
+unit interval the vanishing profile times \(t\) would decrease strictly
+below zero, forcing the other profile to stay positive. Repeating on
+successive intervals would keep the difference times \(t\) bounded
+away from zero, a contradiction. Both profiles are consequently positive
+and nonincreasing, as required. The limiting arguments here identify
+constants only; the finite inequalities used in the sieve do not
+depend on a numerical rate for either limit.
+

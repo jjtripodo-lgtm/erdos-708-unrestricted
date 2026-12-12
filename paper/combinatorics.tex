@@ -1,0 +1,197 @@
+\section{The allocation argument}
+\label{sec:allocation}
+
+\subsection{One exact fallback per input}
+Initially suppose \(0\notin I\). Factor each input into whole prime
+powers and order the blocks by their prime bases. An input with at least
+three distinct prime bases is called \emph{high}. Its two largest-base
+blocks are its \emph{owner blocks}; the initial list of remaining blocks
+is its \emph{retained prefix}. The other inputs are called \emph{low}.
+
+A prefix with product \(d\) and largest base \(p\) can be placed at a
+site \(x\in I\) if \(d\mid x\) and \(x/d\) is free of primes at most
+\(p\). This says precisely that the factorization of \(|x|\) through
+\(p\) is the given prefix, including the exponent at \(p\).
+
+\begin{lemma}\label{lem:fallback}
+Each high input \(a\) has a fallback site \(x_a\in I\) for its retained
+prefix, and these fallback sites can be chosen pairwise distinct.
+\end{lemma}
+\begin{proof}
+For a requested prefix \(d\) with last base \(p\), set
+\(N=\lfloor W/d\rfloor\). The inputs whose retained prefixes extend
+\(d\) give distinct quotients \(a/d\in[1,N]\) with no prime divisor
+at most \(p\) and at least two distinct larger bases, namely their
+owners. In the target, the multiples of \(d\) supply at least \(N\)
+consecutive quotients, so Lemma~\ref{lem:rough} gives enough places
+for all these requests. The placement lists of two comparable prefixes
+are nested; those of incomparable prefixes are disjoint. In any
+subcollection of requests keep the distinct minimal prefixes in prefix
+order. Their placement lists are disjoint, and every request in the
+subcollection extends one of them. The shortest prefix therefore supplies
+the quota even when comparable prefixes have identical lists.
+Hall's theorem gives the required injection.
+\end{proof}
+
+\subsection{A one-color discrepancy bound}
+Color the primes alternately red and blue, starting with red at~\(2\).
+Let \(R\) be a prefix of the primes of one color. Write \(S_R(J)\)
+for the count of integers of \(J\) avoiding all divisors in \(R\),
+and \(S_R(t)=S_R([1,t])\). Let \(\Psi_R(t)\) count the survivors
+in \([1,t]\) whose prime divisors are all at most \(\max R\); use
+\(\Psi_\varnothing(t)=1\) for \(t\ge1\). Thus \(1\) always counts
+as a smooth survivor.
+
+\begin{lemma}\label{lem:color}
+For every interval \(J\) of \(t\ge1\) integers,
+\[
+ -\Psi_R(t)\le S_R(J)-S_R(t)\le \Psi_R(t)-1.
+\]
+\end{lemma}
+\begin{proof}
+Induct on the number of tests in \(R\); the empty filter is immediate.
+If \(t<\max R\), the lower bound is automatic because every positive
+survivor in \([1,t]\) is smooth. For the upper bound drop the primes
+above \(t\). This does not change the positive count, can only increase
+the shifted count, and uses a shorter filter with no larger smooth
+reserve. We may therefore take \(t\ge\max R\).
+
+Partition the excluded integers by their first divisor \(r\in R\).
+After dividing the \(r\)-grid by \(r\), its earlier tests form the filter
+\(R_{<r}\) in a quotient interval of length \(k=\lfloor t/r\rfloor\ge1\)
+or \(k+1\). Comparing with \([1,k]\) by induction, its signed difference
+has absolute value at most \(\Psi_{R_{<r}}(k)\): an extra endpoint can add
+one survivor, paid for by the \(-1\) in the upper bound.
+
+If \(r\ne2\), multiply each of these reserved positive quotients by
+the prime immediately before \(r\) in the full prime sequence.
+That prime has the other color, exceeds every element of \(R_{<r}\),
+and is smaller than \(r\). The products are smooth survivors in
+\([1,t]\). The reserve families for different \(r\) are disjoint,
+since the predecessor is their largest prime divisor. For the unpaired
+test \(2\), the shifted quotient count has no deficit and has excess
+at most one, paid by the reserved integer \(1\). The original
+survivor difference is the negative sum of the excluded differences.
+Thus~\(1\) can pay the lower bound but is unused in the upper bound.
+\end{proof}
+
+\subsection{Owner slots, with unsafe sites removed}
+Split a high input's retained prefix by color. Each part is a \emph{ticket},
+including the empty part with product~\(1\). There is one ticket of
+each color per high input. An owner block \(P=p^e\) has one exact slot
+at every site \(x\) with \(v_p(x)=e\). Remove such a slot if \(x=x_{a'}\)
+is the fallback for a high input \(a'\) whose retained prefix contains
+\(P\). We call the removed slots \emph{blocked}. This deletion will
+prevent an owner payment from using a layer needed by a fallback ticket.
+
+For a fixed color, a ticket of product \(h\) belonging to an input with
+owner \(P\) can use an unblocked exact slot of \(P\) if \(h\mid x\)
+and, for \(h>1\), the quotient by \(hP\) avoids that color's primes below
+the last base \(s\) of \(h\). This is a cylinder on the ordered list of
+color-prime factors with repetitions after removing \(p\): it prescribes
+a prefix, not an exact exponent at the final base \(s\). The cylinders
+are nested or disjoint even after the common deletion.
+
+\begin{lemma}\label{lem:local}
+At every exact owner block and for each color, the incident tickets have
+an injective matching to their eligible unblocked slots.
+\end{lemma}
+\begin{proof}
+Fix a requested nonempty ticket prefix \(h\) with final base \(s<p\).
+Let \(t=\lfloor W/(hP)\rfloor\), \(k=\lfloor t/p\rfloor\), and let
+\(R\) be the color filter strictly below \(s\).
+The incident inputs whose tickets extend \(h\) give distinct positive
+quotients \(a/(hP)\le t\) avoiding \(R\) and \(p\). Each quotient has
+a prime factor above \(s\), since the input has two owners.
+
+A blocked slot in this cylinder maps to the quotient \(a'/(hP)\) of
+its fallback input. The slot and \(a'\) agree through \(p\), because
+\(P\) is retained by \(a'\). Hence this quotient meets the same tests.
+It also carries another prime above \(s\). The images are distinct,
+and none is a genuine owner quotient: in \(a'\), \(P\) is retained
+rather than an owner. This counts blockers and true requests as
+distinct members of the same positive comparison set.
+
+Choose \(t\) consecutive quotients on the target \(hP\)-grid.
+There are at least \(S_R(t)-\Psi_R(t)\) survivors of \(R\).
+Among them at most \(S_R(k)+\Psi_R(k)\) are divisible by \(p\)
+when \(k\ge1\), by Lemma~\ref{lem:color} and the possible extra point
+of the divided grid. For \(k=0\) this number is at most one.
+The positive exact-slot comparison set has \(S_R(t)-S_R(k)\)
+members, where \(S_R(0)=0\). Neither type of quotient can use its
+\(\Psi_R(t)\) smooth survivors. They also cannot use the disjoint
+reserve \(su\), where \(u\) ranges through the \(\Psi_R(k)\) smooth
+survivors if \(k\ge1\), or the reserve \(s\) if \(k=0\). These are
+valid members: \(s<p\), the filter stops before \(s\), and
+\(t>s\) because this prefix was requested. They lack any prime
+above \(s\). The two reserves pay exactly the two possible losses.
+The same bound thus holds on the whole cylinder before deletion,
+and subtracting its blockers leaves the true quota.
+
+For \(h=1\), the whole exact \(P\)-grid provides at least
+\(t-\lfloor t/p\rfloor-1\) sites with \(t=\lfloor W/P\rfloor\).
+Both types of quotient avoid \(p\) and omit \(1\), so their combined
+number is at most that many. In every subcollection the distinct minimal prefixes in prefix order
+have disjoint cylinders. Each quota covers all requests extending its
+prefix, including repeated tickets and longer prefixes with identical
+lists. Hall's theorem gives the matching.
+\end{proof}
+
+\subsection{Pair proposals and keep occupied sites}
+Apply Lemma~\ref{lem:local} at each owner in each color, obtaining two
+local systems of proposals. At a given owner pair up its red and blue
+proposals: first pair any proposals to the same slot, then pair the
+rest arbitrarily. This is possible because each color supplies one
+proposal per incident input. Every appearance of a particular slot
+now belongs to a single pair.
+
+A ticket is adjacent to the proposal pair at either of its two owners.
+For any subset with \(r\) red and \(b\) blue tickets, the neighboring
+pairs number at least \(2r\) and at least \(2b\), because a pair
+has at most one proposal of each color. This is at least \(r+b\), so
+Hall's theorem matches tickets injectively to pairs. There is one
+pair for each owner occurrence, and hence as many pairs as tickets.
+Every pair is used. No exact slot is used twice, and each owner
+has secured one distinct exact slot per occurrence of its block.
+
+We now keep all the owner payments but do not necessarily keep every
+associated ticket at its proposed site. At each occupied site keep
+only the ticket of the smallest owner base there. Its primes are
+strictly smaller than every owner present at that site. These retained
+ticket assignments form a partial matching in each color. Discard all
+other proposal edges. To the retained edges add only the fallback edges of Lemma~\ref{lem:fallback} to each color's graph and
+augment both matchings to full size. The fallback edges alone can
+match all tickets of that color, so augmentation is possible, and
+an augmenting path never makes a previously matched right vertex
+unmatched. In particular every site with an owner payment stays
+in at least one of the final matchings.
+
+At a fallback site the relevant ticket contains no owner prime
+already paid there: if such a prime occurred in the ticket, exactness
+through the retained prefix would put the corresponding exact block
+in that fallback input, so the slot would have been blocked.
+The final two matchings use at most two sites per high input.
+At a site, the owners have distinct bases, the two colors have
+disjoint bases, and no ticket repeats an owner base. Therefore no
+prime layer at a site is charged twice, and all layers demanded by
+the high inputs are paid.
+
+\subsection{Complete the low inputs}
+Process each remaining prime-power block once. If the new block
+creates a layer shortage, let \(r^j\) be the highest short layer of
+that block. All existing deficits are at most one. The whole interval
+contains at least \(\lfloor W/r^j\rfloor\) multiples of \(r^j\);
+the total input demand at that layer is at most this number because
+the inputs are distinct in \([2,W]\). Thus an unused multiple exists.
+Add it; it pays every short layer at or below \(j\). Each low input
+has at most two blocks, so the final selection costs at most
+\(2\card A\) sites.
+
+For the simultaneous statement when \(0\in I\) and \(W\ge1\),
+translate \(I\) by \(2W!\), apply the zero-free result, and translate
+back. Membership in every relevant \(r^j\Z\) is preserved because
+\(r^j\le W\) divides \(W!\); larger layers have no input demand.
+For product divisibility alone, the one-site choice \(\{0\}\) already
+works if \(A\ne\varnothing\). If \(A\) is empty, take the empty set.
+This finishes Theorem~\ref{thm:main} conditional on
+Lemma~\ref{lem:rough}, which we prove next.

@@ -1,0 +1,11 @@
+Erdős Problem 708: the unrestricted factor-two bound
+Project maintainer: John Tripodo.
+
+The definition bodies marked in Challenge.lean and
+Erdos708/DeepMind708Spec.lean are from the Formal Conjectures project,
+Copyright 2026 The Formal Conjectures Authors, Apache-2.0, revision
+6933d7724cac36e49cf9d49e8863f6652ed52c00. The definitions noted in
+Erdos708/DeepMind4388Bridge.lean follow the separate Formal Conjectures
+draft at revision 98632703f5b9734c92453606a680af11011a035c.
+The reproduction of these definitions and a checked proof is not
+an upstream acceptance, affiliation or endorsement.
