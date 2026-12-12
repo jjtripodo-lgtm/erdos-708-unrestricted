@@ -40,6 +40,22 @@ sources:
     relationship: background
     url: "https://github.com/google-deepmind/formal-conjectures/pull/8104"
     note: "The four Challenge definition bodies are pinned to revision 6933d7724cac36e49cf9d49e8863f6652ed52c00. This project is not an upstream merge or an assertion of Google DeepMind endorsement."
+related_formalizations:
+  - id: "https://github.com/begcdn/erdos-708/blob/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f/PrizeStatement.lean"
+    relationship: independent
+    note: >-
+      begcdn's Erdos708.PrizeStatement.main establishes that for every
+      epsilon > 0, g(n) <= (2 + epsilon)n for all sufficiently large n.
+      The present work proves the uniform bound g(n) <= 2n for every n
+      without an epsilon loss or a size threshold.
+  - id: "https://github.com/chy4pro/erdos-708-explicit-upper-bounds/tree/dc150fd723184cc4e6f367aac6e7a8c9c7890f34/lean"
+    relationship: independent
+    note: >-
+      Haoyu Chen's companion Lean development for Explicit upper bounds
+      for the Erdos-Suranyi function g(n) proves explicit linear bounds,
+      including g(n) <= 12n for every n (Erdos708H97.g_le_12n).
+      The present work proves g(n) <= 2n with no restriction on n or
+      the interval width in the original problem.
 automation:
   methods:
     - method: agent
@@ -48,9 +64,17 @@ automation:
     John Tripodo directed the research and is the responsible maintainer.
     No personal human proof verification or journal peer review is claimed.
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    All 318 Lean modules built on Lean 4.35.0-rc2 with pinned Mathlib
-    065356127b1dc0016f66b7283ce0ce2c4055aa55. The compared endpoints use
-    only the three permitted standard axioms. This is not a claim of
-    Palomar registration or human peer review.
+    Before submission, separate AI reviewers audited the written argument
+    without relying on the proof authors' conclusion. They checked the
+    allocation, arithmetic, and sieve arguments and the final manuscript
+    was revised and rechecked. These are agent audits, not human mathematical
+    verification or peer review. Separately, all 318 Lean modules built on
+    Lean 4.35.0-rc2 with Mathlib pinned to
+    065356127b1dc0016f66b7283ce0ce2c4055aa55. The two compared endpoints use
+    only the standard axioms propext, Classical.choice, and Quot.sound. The
+    independent Python replay reconstructs the finite arithmetic from the
+    manuscript with integers and exact rationals; it checks the finite
+    tables and inequalities, not the full proof. It supplements rather
+    than replaces Lean's kernel and axiom checks.
