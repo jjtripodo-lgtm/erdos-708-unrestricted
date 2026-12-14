@@ -41,6 +41,12 @@ sources:
     url: "https://github.com/google-deepmind/formal-conjectures/pull/8104"
     note: "The four Challenge definition bodies are pinned to revision 6933d7724cac36e49cf9d49e8863f6652ed52c00. This project is not an upstream merge or an assertion of Google DeepMind endorsement."
 related_formalizations:
+  - id: "https://github.com/aliromman/math/blob/96b1fe6931e208eac114c9d70b424017af5d360d/conjectures/ErdosSuranyi708/Proof.lean"
+    relationship: independent
+    note: >-
+      Ali Romman publicly posted a Lean proof of g(n) <= 2n for every n
+      on November 28, 2026, before this project's December 12 release.
+      See ErdosSuranyi708.pointwise_resolution and aliromman/math PR #120.
   - id: "https://github.com/begcdn/erdos-708/blob/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f/PrizeStatement.lean"
     relationship: independent
     note: >-

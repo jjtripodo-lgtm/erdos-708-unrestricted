@@ -6,6 +6,17 @@ whose product is divisible by the product of A. Thus g(n) ≤ 2n for
 every n. The bound is for a set of **at most** 2n distinct sites; it
 does not assert that 2n sites are always necessary or available.
 
+**Earlier proof by Ali Romman.** On November 28, 2026, Ali Romman
+[publicly posted a Lean proof](https://github.com/aliromman/math/blob/96b1fe6931e208eac114c9d70b424017af5d360d/conjectures/ErdosSuranyi708/Proof.lean#L25)
+of the unrestricted bound g(n) ≤ 2n for every n. His theorem
+`ErdosSuranyi708.pointwise_resolution` appeared in GitHub push 28662286847
+at 22:00:34 UTC. [PR #120](https://github.com/aliromman/math/pull/120)
+merged the following day. This repository's [proof](https://github.com/jjtripodo-lgtm/erdos-708-unrestricted/commit/6219cdae3c8231dd1f90c8592f893a3cda472f8e)
+appeared on December 12, 2026. It uses a different argument based on
+two-color Hall matchings and a signed sieve.
+
+## Repository contents
+
 - `Challenge.lean` contains the two exact statements. Its declaration
   holes are only the comparison targets.
 - `Solution.lean` proves both statements with no holes. Its full proof

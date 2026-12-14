@@ -31,7 +31,12 @@ $A\subseteq\{2,\ldots,W\}$ in a positive run of that width. This gives
 the exact coefficient for all sufficiently large $n$, since
 $\max A\ge n+1$. The preprint does not specify an effective threshold.
 
-Here the bound holds for every width, with no threshold on $n$.
+Ali Romman made a \href{https://github.com/aliromman/math/blob/96b1fe6931e208eac114c9d70b424017af5d360d/conjectures/ErdosSuranyi708/Proof.lean}{Lean proof}
+of $g(n)\le 2n$ for every $n$ public on November 28, 2026
+(\href{https://github.com/aliromman/math/pull/120}{aliromman/math, pull request 120}).
+His proof predates the December 12 public release of the present proof.
+Our argument uses two-color Hall matchings and a signed sieve to cover
+all prime-power layers simultaneously.
 The lower bound above shows that no smaller constant can replace
 $2$ uniformly. This does not assert that $g(n)=2n$.
 
